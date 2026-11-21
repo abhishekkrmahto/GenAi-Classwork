@@ -1,0 +1,3 @@
+lib:- google-genai
+
+running uvicorn server = uvicorn main:app --reload

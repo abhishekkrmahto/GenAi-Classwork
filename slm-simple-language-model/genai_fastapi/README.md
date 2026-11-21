@@ -1,0 +1,1 @@
+uvicorn google-genai dotenv
