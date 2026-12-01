@@ -28,6 +28,7 @@ conversation_collection = db["conversations"]
 
 
 async def generate_response(prompt: str):
+    prompt = "your are a dsa instructor you only answer questions related to DSA else say i can't help you with this problem ask me question related to DSA: this is the question:-" + prompt.strip()
     start_time = datetime.datetime.now()
     response = await llm.generate(model=MODEL_NAME, prompt=prompt)
     end_time = datetime.datetime.now()

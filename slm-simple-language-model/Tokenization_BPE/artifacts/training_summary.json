@@ -1,0 +1,5 @@
+{
+  "bpe": 8000,
+  "wordpiece": 8000,
+  "sentencepiece": 8000
+}

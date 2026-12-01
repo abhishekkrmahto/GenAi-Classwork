@@ -14,6 +14,6 @@ def health_check():
     return {"message": "API is running"}
 
 @app.get("/ask")
-async def ask_question(prompt: str):
-    response = await generate_response(prompt)
+async def ask_question(ask_a_dsa_question: str):
+    response = await generate_response(ask_a_dsa_question)
     return response
