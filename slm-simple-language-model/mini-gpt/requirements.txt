@@ -1,0 +1,30 @@
+# AI Tutor for DSA - Module III (Embeddings, Vector Stores and the RAG pattern)
+sentence-transformers>=2.7      # dense embeddings (all-MiniLM-L6-v2, 384-d)
+chromadb>=0.5                   # vector store (HNSW)
+pymongo>=4.6                    # MongoDB system of record
+mongomock>=4.1                  # in-memory MongoDB for --mock-db
+rank_bm25>=0.2.2                # BM25 sparse retrieval
+scikit-learn>=1.3               # TF-IDF examples
+numpy>=1.24
+pymupdf>=1.24                   # PDF loader (import pymupdf)
+python-docx>=1.1                # DOCX loader
+faiss-cpu>=1.8                  # HNSW / IVF recall-latency benchmark
+langchain-text-splitters>=0.2   # RecursiveCharacterTextSplitter examples in the notes
+
+# Optional: pgvector examples (section 5.9)
+# psycopg[binary]>=3.1
+# pgvector>=0.2
+
+# LangChain version (RAG_LangChain_DSA_Tutor.ipynb / rag_langchain_dsa_tutor.py)
+langchain>=1.0
+langchain-core>=1.0
+langchain-community>=0.4
+langchain-classic>=1.0          # EnsembleRetriever moved here in LangChain 1.x
+langchain-chroma>=1.0
+langchain-huggingface>=1.0
+docx2txt>=0.8                   # Docx2txtLoader
+jupyter                         # to open the notebook
+# plus ONE chat-model integration for Step 6, e.g. langchain-ollama (local) or your provider's package
+
+# Google Gemini version (RAGDemo.ipynb)
+langchain-google-genai>=4.0    # ChatGoogleGenerativeAI + GoogleGenerativeAIEmbeddings (needs GOOGLE_API_KEY)

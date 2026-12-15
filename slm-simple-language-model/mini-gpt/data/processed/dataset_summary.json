@@ -1,0 +1,9 @@
+{
+    "dataset": "roneneldan/TinyStories",
+    "training_records": 9996,
+    "validation_records": 1000,
+    "average_training_words": 173.7641056422569,
+    "average_training_characters": 888.5256102440976,
+    "unique_training_words": 9684,
+    "random_seed": 42
+}
