@@ -1,0 +1,16 @@
+langchain
+langchain-google-genai
+langchain-chroma
+langchain-community
+langchain-text-splitters
+google-genai
+python-dotenv
+chromadb
+pypdf
+numpy
+scikit-learn
+rank-bm25
+pandas
+matplotlib
+fastapi
+uvicorn

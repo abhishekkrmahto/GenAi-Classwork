@@ -1,0 +1,50 @@
+import fitz --> fitz is use to read pdfs doc = fitz.open(path)
+-> returns a list od pages                                                              [READING PDF]
+-> page.get_text() -> returns content of page
+
+========================================================================================================
+
+[TEXT CHUNKING AND OVERLAP-ING]
+
+-> dividing text into chunks for overlaping
+-> while(start<len(text)):
+    end = min(len(text),chunk_size+start)
+    chunks.append(text(start:end))
+    start+=chunk_size-over_size
+
+========================================================================================================
+
+[CONNECT THE CHUNKER WITH LOADER]
+
+load pdf --> chunk text --> emb
+
+-> called ingestion
+
+========================================================================================================
+
+
+[TEXT EMBEDDINGS !!]
+
+pdf ---> extract text --> div into chunks --> preserve source,meta-data --> text to numerical vector
+
+lib:- sentence transformer
+    ->english, hindi supported transformer
+    ->semantic similarity search
+
+pip install sentence-transformers
+
+embedding engine => embeddings.py
+
+ def __init__(self):
+        
+        self.model = SentenceTransformer(
+            "paraphrase-multilingual-MiniLM-L12-v2"       ===> [for intialization of object]
+        )
+
+
+engine = EmbeddingsEngine() ==> get intialization with SentenceTransformer named as model
+
+use =>  engine.model.encode(text)
+
+
+
