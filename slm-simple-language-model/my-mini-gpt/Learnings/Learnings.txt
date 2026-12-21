@@ -46,5 +46,67 @@ engine = EmbeddingsEngine() ==> get intialization with SentenceTransformer named
 
 use =>  engine.model.encode(text)
 
+=============================================================================================
+
+{similarity}
+
+Sentence pair	        Similarity
+EC2 – Virtual machine	Higher
+EC2 – S3 storage	    Lower
 
 
+ingestion of doc with embedding => embed_documents.py
+
+for chunk,vector in zip(chunks,vectors): => for mapping c[i] and v[i] index wise
+
+========================================================================================================
+
+[ChromaDB (Vector Database)]
+
+ChromaDB is a vector storage where we store vector embedding of chunks for fast similarity search
+
+VectorStore class -> obj intialization:-
+                    ->client-> chromadb.PersistenceClient(path="./chroma_db")
+                    ->collection -> self.client.get_or_create_collection(name="collection_name")
+
+self.collection.upsert(
+    ids=ids,
+    documents=texts,
+    embeddings=embeddings,                            => [adding into ChromaDB]
+    metadatas=metadatas
+)
+
+
+Abhi tak ka flow:-
+
+ingestion --> connecting pdf loader with chunker
+embed_documents -> connection embedding engine and chunks
+vector_store -> VectorStore
+store_doc -> storing embedded chunks into database with ids and metadatas
+
+next:- query embedding and semantic search
+next:- llm transformer making
+
+=============================================================================================================================
+
+[semantic search]
+
+-> finding similar chunks with respect to query
+
+for results we do:-
+    vector_store.collection.query(
+        query_embedding = [query_embedding],
+        n_total = top_k_value
+    )
+
+    docs = results["documents][0]
+    metadatas = results["metadatas"][0]
+    distances = results["distances"][0]
+
+    disatance means=> 1-cosineSimilarity
+
+=============================================HERE RAG COMPLETED==========================================
+
+Now :- Ollama + RAG
+
+while forming context if chunk's distance > max_distance skip it => means if dist>1.0 it is irrelevant
